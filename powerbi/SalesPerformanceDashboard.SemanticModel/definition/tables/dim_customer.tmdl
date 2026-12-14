@@ -1,0 +1,18 @@
+table dim_customer
+	column customer_key
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: customer_key
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment

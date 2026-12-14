@@ -1,0 +1,130 @@
+-- ============================================================================
+-- File: 04_views_for_powerbi.sql
+-- Purpose: Production Reporting Views consumed by Power BI DirectQuery / Import
+-- ============================================================================
+
+-- 1. Executive KPI Summary View
+CREATE OR REPLACE VIEW VW_KPI_EXECUTIVE_SUMMARY AS
+SELECT
+    COUNT(*)                                                  AS LINE_ITEMS,
+    COUNT(DISTINCT ORDER_ID)                                  AS TOTAL_ORDERS,
+    SUM(QUANTITY)                                             AS TOTAL_UNITS_SOLD,
+    ROUND(SUM(SALES), 2)                                      AS TOTAL_SALES,
+    ROUND(SUM(PROFIT), 2)                                     AS TOTAL_PROFIT,
+    ROUND((SUM(PROFIT) / NULLIF(SUM(SALES), 0)) * 100, 2)     AS PROFIT_MARGIN_PCT,
+    ROUND(SUM(SALES) / NULLIF(COUNT(DISTINCT ORDER_ID), 0), 2) AS AVG_ORDER_VALUE
+FROM FACT_SALES;
+
+-- 2. Monthly Time-Series Trend View (with MoM Growth & 3M Moving Avg)
+CREATE OR REPLACE VIEW VW_MONTHLY_SALES_TREND AS
+WITH MONTHLY AS (
+    SELECT
+        d.YEAR,
+        d.QUARTER,
+        d.MONTH_NUM,
+        d.MONTH_NAME,
+        d.YEAR_MONTH,
+        COUNT(DISTINCT f.ORDER_ID) AS ORDERS,
+        SUM(f.QUANTITY)            AS UNITS_SOLD,
+        ROUND(SUM(f.SALES), 2)     AS MONTHLY_SALES,
+        ROUND(SUM(f.PROFIT), 2)    AS MONTHLY_PROFIT
+    FROM FACT_SALES f
+    JOIN DIM_DATE d ON f.ORDER_DATE_KEY = d.DATE_KEY
+    GROUP BY d.YEAR, d.QUARTER, d.MONTH_NUM, d.MONTH_NAME, d.YEAR_MONTH
+)
+SELECT
+    YEAR,
+    QUARTER,
+    MONTH_NUM,
+    MONTH_NAME,
+    YEAR_MONTH,
+    ORDERS,
+    UNITS_SOLD,
+    MONTHLY_SALES,
+    MONTHLY_PROFIT,
+    ROUND((MONTHLY_PROFIT / NULLIF(MONTHLY_SALES, 0)) * 100, 2) AS MARGIN_PCT,
+    LAG(MONTHLY_SALES, 1) OVER (ORDER BY YEAR, MONTH_NUM) AS PREV_MONTH_SALES,
+    ROUND(
+        (MONTHLY_SALES - LAG(MONTHLY_SALES, 1) OVER (ORDER BY YEAR, MONTH_NUM))
+        / NULLIF(LAG(MONTHLY_SALES, 1) OVER (ORDER BY YEAR, MONTH_NUM), 0) * 100,
+        2
+    ) AS MOM_GROWTH_PCT,
+    ROUND(
+        AVG(MONTHLY_SALES) OVER (ORDER BY YEAR, MONTH_NUM ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),
+        2
+    ) AS MOVING_AVG_3M
+FROM MONTHLY;
+
+-- 3. Top 10 Products View
+CREATE OR REPLACE VIEW VW_TOP10_PRODUCTS AS
+SELECT *
+FROM (
+    SELECT
+        p.PRODUCT_ID,
+        p.PRODUCT_NAME,
+        p.CATEGORY,
+        p.SUB_CATEGORY,
+        COUNT(DISTINCT f.ORDER_ID) AS ORDER_COUNT,
+        SUM(f.QUANTITY)            AS UNITS_SOLD,
+        ROUND(SUM(f.SALES), 2)     AS TOTAL_SALES,
+        ROUND(SUM(f.PROFIT), 2)    AS TOTAL_PROFIT,
+        ROUND((SUM(f.PROFIT) / NULLIF(SUM(f.SALES), 0)) * 100, 2) AS MARGIN_PCT,
+        DENSE_RANK() OVER (ORDER BY SUM(f.SALES) DESC) AS REVENUE_RANK
+    FROM FACT_SALES f
+    JOIN DIM_PRODUCT p ON f.PRODUCT_KEY = p.PRODUCT_KEY
+    GROUP BY p.PRODUCT_ID, p.PRODUCT_NAME, p.CATEGORY, p.SUB_CATEGORY
+)
+WHERE REVENUE_RANK <= 10;
+
+-- 4. Regional Performance View (Power BI Region Slicer & Geo Drill-down)
+CREATE OR REPLACE VIEW VW_REGIONAL_PERFORMANCE AS
+SELECT
+    r.REGION,
+    r.STATE,
+    r.CITY,
+    COUNT(DISTINCT f.ORDER_ID) AS ORDERS,
+    SUM(f.QUANTITY)            AS UNITS_SOLD,
+    ROUND(SUM(f.SALES), 2)     AS TOTAL_SALES,
+    ROUND(SUM(f.PROFIT), 2)    AS TOTAL_PROFIT,
+    ROUND((SUM(f.PROFIT) / NULLIF(SUM(f.SALES), 0)) * 100, 2) AS MARGIN_PCT,
+    ROUND(SUM(f.SALES) * 100 / SUM(SUM(f.SALES)) OVER (), 2) AS SHARE_OF_TOTAL_SALES_PCT
+FROM FACT_SALES f
+JOIN DIM_REGION r ON f.REGION_KEY = r.REGION_KEY
+GROUP BY r.REGION, r.STATE, r.CITY;
+
+-- 5. Denormalized Reporting View (Fast DirectQuery Import Alternative)
+CREATE OR REPLACE VIEW VW_FACT_SALES_DENORM AS
+SELECT
+    f.SALES_FACT_ID,
+    f.ROW_ID,
+    f.ORDER_ID,
+    d.FULL_DATE        AS ORDER_DATE,
+    d.YEAR,
+    d.QUARTER_LABEL,
+    d.MONTH_NUM,
+    d.MONTH_NAME,
+    d.YEAR_MONTH,
+    f.SHIP_MODE,
+    c.CUSTOMER_ID,
+    c.CUSTOMER_NAME,
+    c.SEGMENT,
+    r.COUNTRY,
+    r.REGION,
+    r.STATE,
+    r.CITY,
+    r.POSTAL_CODE,
+    p.PRODUCT_ID,
+    p.PRODUCT_NAME,
+    p.CATEGORY,
+    p.SUB_CATEGORY,
+    f.SALES,
+    f.QUANTITY,
+    f.DISCOUNT,
+    f.PROFIT,
+    f.PROFIT_MARGIN_PCT,
+    f.SHIP_DAYS
+FROM FACT_SALES f
+JOIN DIM_DATE     d ON f.ORDER_DATE_KEY = d.DATE_KEY
+JOIN DIM_CUSTOMER c ON f.CUSTOMER_KEY   = c.CUSTOMER_KEY
+JOIN DIM_PRODUCT  p ON f.PRODUCT_KEY    = p.PRODUCT_KEY
+JOIN DIM_REGION   r ON f.REGION_KEY     = r.REGION_KEY;

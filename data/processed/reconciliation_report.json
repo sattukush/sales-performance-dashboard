@@ -1,0 +1,798 @@
+{
+  "reconciliation_status": "PASS",
+  "tolerance_threshold_pct": 0.1,
+  "layers": {
+    "raw_valid_orders": {
+      "row_count": 9994,
+      "total_sales": 2297200.8603
+    },
+    "python_cleaned_csv": {
+      "row_count": 9993,
+      "total_sales": 2296919.4883
+    },
+    "star_schema_fact_csv": {
+      "row_count": 9993,
+      "total_sales": 2296919.4883
+    },
+    "sql_analytical_layer": {
+      "row_count": 9993,
+      "total_sales": 2296919.4883
+    }
+  },
+  "variance": {
+    "raw_vs_sql_abs": 281.372,
+    "raw_vs_sql_pct": 0.012248,
+    "pandas_vs_sql_abs": 0.0
+  },
+  "kpis": {
+    "fact_row_count": 9993.0,
+    "total_orders": 5009.0,
+    "total_units_sold": 37871.0,
+    "total_sales": 2296919.4883,
+    "total_profit": 286409.0805,
+    "profit_margin_pct": 12.47,
+    "avg_order_value": 458.56
+  },
+  "checks": {
+    "row_count_clean_vs_fact_match": true,
+    "raw_vs_sql_within_0_1_pct": true,
+    "pandas_vs_sql_exact_match": true,
+    "regional_sum_matches_total": true,
+    "monthly_sum_matches_total": true,
+    "top10_pandas_matches_sql": true,
+    "no_negative_sales_in_fact": true,
+    "no_null_keys_in_fact": true
+  },
+  "top10_products": [
+    {
+      "product_id": "TEC-CO-10004722",
+      "product_name": "Canon imageCLASS 2200 Advanced Copier",
+      "category": "Technology",
+      "sub_category": "Copiers",
+      "order_count": 5,
+      "units_sold": 20,
+      "total_sales": 61599.82,
+      "total_profit": 25199.93,
+      "margin_pct": 40.91,
+      "rev_rank": 1
+    },
+    {
+      "product_id": "OFF-BI-10003527",
+      "product_name": "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind",
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "order_count": 10,
+      "units_sold": 31,
+      "total_sales": 27453.38,
+      "total_profit": 7753.04,
+      "margin_pct": 28.24,
+      "rev_rank": 2
+    },
+    {
+      "product_id": "TEC-MA-10002412",
+      "product_name": "Cisco TelePresence System EX90 Videoconferencing Unit",
+      "category": "Technology",
+      "sub_category": "Machines",
+      "order_count": 1,
+      "units_sold": 6,
+      "total_sales": 22638.48,
+      "total_profit": -1811.08,
+      "margin_pct": -8.0,
+      "rev_rank": 3
+    },
+    {
+      "product_id": "FUR-CH-10002024",
+      "product_name": "HON 5400 Series Task Chairs for Big and Tall",
+      "category": "Furniture",
+      "sub_category": "Chairs",
+      "order_count": 8,
+      "units_sold": 39,
+      "total_sales": 21870.58,
+      "total_profit": 0.0,
+      "margin_pct": 0.0,
+      "rev_rank": 4
+    },
+    {
+      "product_id": "OFF-BI-10001359",
+      "product_name": "GBC DocuBind TL300 Electric Binding System",
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "order_count": 11,
+      "units_sold": 37,
+      "total_sales": 19823.48,
+      "total_profit": 2233.51,
+      "margin_pct": 11.27,
+      "rev_rank": 5
+    },
+    {
+      "product_id": "OFF-BI-10000545",
+      "product_name": "GBC Ibimaster 500 Manual ProClick Binding System",
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "order_count": 9,
+      "units_sold": 48,
+      "total_sales": 19024.5,
+      "total_profit": 760.98,
+      "margin_pct": 4.0,
+      "rev_rank": 6
+    },
+    {
+      "product_id": "TEC-CO-10001449",
+      "product_name": "Hewlett Packard LaserJet 3310 Copier",
+      "category": "Technology",
+      "sub_category": "Copiers",
+      "order_count": 8,
+      "units_sold": 38,
+      "total_sales": 18839.69,
+      "total_profit": 6983.88,
+      "margin_pct": 37.07,
+      "rev_rank": 7
+    },
+    {
+      "product_id": "TEC-MA-10001127",
+      "product_name": "HP Designjet T520 Inkjet Large Format Printer - 24\" Color",
+      "category": "Technology",
+      "sub_category": "Machines",
+      "order_count": 3,
+      "units_sold": 12,
+      "total_sales": 18374.9,
+      "total_profit": 4094.98,
+      "margin_pct": 22.29,
+      "rev_rank": 8
+    },
+    {
+      "product_id": "OFF-BI-10004995",
+      "product_name": "GBC DocuBind P400 Electric Binding System",
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "order_count": 6,
+      "units_sold": 27,
+      "total_sales": 17965.07,
+      "total_profit": -1878.17,
+      "margin_pct": -10.45,
+      "rev_rank": 9
+    },
+    {
+      "product_id": "OFF-SU-10000151",
+      "product_name": "High Speed Automatic Electric Letter Opener",
+      "category": "Office Supplies",
+      "sub_category": "Supplies",
+      "order_count": 3,
+      "units_sold": 11,
+      "total_sales": 17030.31,
+      "total_profit": -262.0,
+      "margin_pct": -1.54,
+      "rev_rank": 10
+    }
+  ],
+  "monthly_trend": [
+    {
+      "year": 2015,
+      "month_num": 1,
+      "year_month": "2015-01",
+      "orders": 32,
+      "units_sold": 284,
+      "monthly_sales": 14236.9,
+      "monthly_profit": 2450.19,
+      "prev_month_sales": NaN,
+      "mom_growth_pct": NaN
+    },
+    {
+      "year": 2015,
+      "month_num": 2,
+      "year_month": "2015-02",
+      "orders": 28,
+      "units_sold": 159,
+      "monthly_sales": 4519.89,
+      "monthly_profit": 862.31,
+      "prev_month_sales": 14236.9,
+      "mom_growth_pct": -68.25
+    },
+    {
+      "year": 2015,
+      "month_num": 3,
+      "year_month": "2015-03",
+      "orders": 71,
+      "units_sold": 585,
+      "monthly_sales": 55691.01,
+      "monthly_profit": 498.73,
+      "prev_month_sales": 4519.89,
+      "mom_growth_pct": 1132.13
+    },
+    {
+      "year": 2015,
+      "month_num": 4,
+      "year_month": "2015-04",
+      "orders": 66,
+      "units_sold": 534,
+      "monthly_sales": 28013.97,
+      "monthly_profit": 3500.89,
+      "prev_month_sales": 55691.01,
+      "mom_growth_pct": -49.7
+    },
+    {
+      "year": 2015,
+      "month_num": 5,
+      "year_month": "2015-05",
+      "orders": 69,
+      "units_sold": 466,
+      "monthly_sales": 23648.29,
+      "monthly_profit": 2738.71,
+      "prev_month_sales": 28013.97,
+      "mom_growth_pct": -15.58
+    },
+    {
+      "year": 2015,
+      "month_num": 6,
+      "year_month": "2015-06",
+      "orders": 66,
+      "units_sold": 521,
+      "monthly_sales": 34595.13,
+      "monthly_profit": 4976.52,
+      "prev_month_sales": 23648.29,
+      "mom_growth_pct": 46.29
+    },
+    {
+      "year": 2015,
+      "month_num": 7,
+      "year_month": "2015-07",
+      "orders": 65,
+      "units_sold": 550,
+      "monthly_sales": 33946.39,
+      "monthly_profit": -841.48,
+      "prev_month_sales": 34595.13,
+      "mom_growth_pct": -1.88
+    },
+    {
+      "year": 2015,
+      "month_num": 8,
+      "year_month": "2015-08",
+      "orders": 72,
+      "units_sold": 609,
+      "monthly_sales": 27909.47,
+      "monthly_profit": 5318.1,
+      "prev_month_sales": 33946.39,
+      "mom_growth_pct": -17.78
+    },
+    {
+      "year": 2015,
+      "month_num": 9,
+      "year_month": "2015-09",
+      "orders": 130,
+      "units_sold": 1000,
+      "monthly_sales": 81777.35,
+      "monthly_profit": 8328.1,
+      "prev_month_sales": 27909.47,
+      "mom_growth_pct": 193.01
+    },
+    {
+      "year": 2015,
+      "month_num": 10,
+      "year_month": "2015-10",
+      "orders": 78,
+      "units_sold": 573,
+      "monthly_sales": 31453.39,
+      "monthly_profit": 3448.26,
+      "prev_month_sales": 81777.35,
+      "mom_growth_pct": -61.54
+    },
+    {
+      "year": 2015,
+      "month_num": 11,
+      "year_month": "2015-11",
+      "orders": 151,
+      "units_sold": 1219,
+      "monthly_sales": 78628.72,
+      "monthly_profit": 9292.13,
+      "prev_month_sales": 31453.39,
+      "mom_growth_pct": 149.98
+    },
+    {
+      "year": 2015,
+      "month_num": 12,
+      "year_month": "2015-12",
+      "orders": 141,
+      "units_sold": 1079,
+      "monthly_sales": 69545.62,
+      "monthly_profit": 8983.57,
+      "prev_month_sales": 78628.72,
+      "mom_growth_pct": -11.55
+    },
+    {
+      "year": 2016,
+      "month_num": 1,
+      "year_month": "2016-01",
+      "orders": 29,
+      "units_sold": 236,
+      "monthly_sales": 18174.08,
+      "monthly_profit": -3281.01,
+      "prev_month_sales": 69545.62,
+      "mom_growth_pct": -73.87
+    },
+    {
+      "year": 2016,
+      "month_num": 2,
+      "year_month": "2016-02",
+      "orders": 36,
+      "units_sold": 239,
+      "monthly_sales": 11951.41,
+      "monthly_profit": 2813.85,
+      "prev_month_sales": 18174.08,
+      "mom_growth_pct": -34.24
+    },
+    {
+      "year": 2016,
+      "month_num": 3,
+      "year_month": "2016-03",
+      "orders": 79,
+      "units_sold": 515,
+      "monthly_sales": 38726.25,
+      "monthly_profit": 9732.1,
+      "prev_month_sales": 11951.41,
+      "mom_growth_pct": 224.03
+    },
+    {
+      "year": 2016,
+      "month_num": 4,
+      "year_month": "2016-04",
+      "orders": 72,
+      "units_sold": 543,
+      "monthly_sales": 34195.21,
+      "monthly_profit": 4187.5,
+      "prev_month_sales": 38726.25,
+      "mom_growth_pct": -11.7
+    },
+    {
+      "year": 2016,
+      "month_num": 5,
+      "year_month": "2016-05",
+      "orders": 74,
+      "units_sold": 575,
+      "monthly_sales": 30131.69,
+      "monthly_profit": 4667.87,
+      "prev_month_sales": 34195.21,
+      "mom_growth_pct": -11.88
+    },
+    {
+      "year": 2016,
+      "month_num": 6,
+      "year_month": "2016-06",
+      "orders": 68,
+      "units_sold": 486,
+      "monthly_sales": 24797.29,
+      "monthly_profit": 3335.56,
+      "prev_month_sales": 30131.69,
+      "mom_growth_pct": -17.7
+    },
+    {
+      "year": 2016,
+      "month_num": 7,
+      "year_month": "2016-07",
+      "orders": 66,
+      "units_sold": 557,
+      "monthly_sales": 28765.33,
+      "monthly_profit": 3288.65,
+      "prev_month_sales": 24797.29,
+      "mom_growth_pct": 16.0
+    },
+    {
+      "year": 2016,
+      "month_num": 8,
+      "year_month": "2016-08",
+      "orders": 68,
+      "units_sold": 598,
+      "monthly_sales": 36898.33,
+      "monthly_profit": 5355.81,
+      "prev_month_sales": 28765.33,
+      "mom_growth_pct": 28.27
+    },
+    {
+      "year": 2016,
+      "month_num": 9,
+      "year_month": "2016-09",
+      "orders": 140,
+      "units_sold": 1086,
+      "monthly_sales": 64595.92,
+      "monthly_profit": 8209.16,
+      "prev_month_sales": 36898.33,
+      "mom_growth_pct": 75.06
+    },
+    {
+      "year": 2016,
+      "month_num": 10,
+      "year_month": "2016-10",
+      "orders": 87,
+      "units_sold": 631,
+      "monthly_sales": 31404.92,
+      "monthly_profit": 2817.37,
+      "prev_month_sales": 64595.92,
+      "mom_growth_pct": -51.38
+    },
+    {
+      "year": 2016,
+      "month_num": 11,
+      "year_month": "2016-11",
+      "orders": 158,
+      "units_sold": 1310,
+      "monthly_sales": 75972.56,
+      "monthly_profit": 12474.79,
+      "prev_month_sales": 31404.92,
+      "mom_growth_pct": 141.91
+    },
+    {
+      "year": 2016,
+      "month_num": 12,
+      "year_month": "2016-12",
+      "orders": 161,
+      "units_sold": 1203,
+      "monthly_sales": 74919.52,
+      "monthly_profit": 8016.97,
+      "prev_month_sales": 75972.56,
+      "mom_growth_pct": -1.39
+    },
+    {
+      "year": 2017,
+      "month_num": 1,
+      "year_month": "2017-01",
+      "orders": 48,
+      "units_sold": 358,
+      "monthly_sales": 18542.49,
+      "monthly_profit": 2824.82,
+      "prev_month_sales": 74919.52,
+      "mom_growth_pct": -75.25
+    },
+    {
+      "year": 2017,
+      "month_num": 2,
+      "year_month": "2017-02",
+      "orders": 45,
+      "units_sold": 306,
+      "monthly_sales": 22978.82,
+      "monthly_profit": 5004.58,
+      "prev_month_sales": 18542.49,
+      "mom_growth_pct": 23.93
+    },
+    {
+      "year": 2017,
+      "month_num": 3,
+      "year_month": "2017-03",
+      "orders": 86,
+      "units_sold": 579,
+      "monthly_sales": 51715.88,
+      "monthly_profit": 3611.97,
+      "prev_month_sales": 22978.82,
+      "mom_growth_pct": 125.06
+    },
+    {
+      "year": 2017,
+      "month_num": 4,
+      "year_month": "2017-04",
+      "orders": 89,
+      "units_sold": 635,
+      "monthly_sales": 38750.04,
+      "monthly_profit": 2977.81,
+      "prev_month_sales": 51715.88,
+      "mom_growth_pct": -25.07
+    },
+    {
+      "year": 2017,
+      "month_num": 5,
+      "year_month": "2017-05",
+      "orders": 108,
+      "units_sold": 863,
+      "monthly_sales": 56987.73,
+      "monthly_profit": 8662.15,
+      "prev_month_sales": 38750.04,
+      "mom_growth_pct": 47.06
+    },
+    {
+      "year": 2017,
+      "month_num": 6,
+      "year_month": "2017-06",
+      "orders": 97,
+      "units_sold": 742,
+      "monthly_sales": 40344.53,
+      "monthly_profit": 4750.38,
+      "prev_month_sales": 56987.73,
+      "mom_growth_pct": -29.2
+    },
+    {
+      "year": 2017,
+      "month_num": 7,
+      "year_month": "2017-07",
+      "orders": 96,
+      "units_sold": 758,
+      "monthly_sales": 39261.96,
+      "monthly_profit": 4432.88,
+      "prev_month_sales": 40344.53,
+      "mom_growth_pct": -2.68
+    },
+    {
+      "year": 2017,
+      "month_num": 8,
+      "year_month": "2017-08",
+      "orders": 90,
+      "units_sold": 693,
+      "monthly_sales": 31115.37,
+      "monthly_profit": 2062.07,
+      "prev_month_sales": 39261.96,
+      "mom_growth_pct": -20.75
+    },
+    {
+      "year": 2017,
+      "month_num": 9,
+      "year_month": "2017-09",
+      "orders": 192,
+      "units_sold": 1316,
+      "monthly_sales": 73410.02,
+      "monthly_profit": 9328.66,
+      "prev_month_sales": 31115.37,
+      "mom_growth_pct": 135.93
+    },
+    {
+      "year": 2017,
+      "month_num": 10,
+      "year_month": "2017-10",
+      "orders": 105,
+      "units_sold": 767,
+      "monthly_sales": 59687.75,
+      "monthly_profit": 16243.14,
+      "prev_month_sales": 73410.02,
+      "mom_growth_pct": -18.69
+    },
+    {
+      "year": 2017,
+      "month_num": 11,
+      "year_month": "2017-11",
+      "orders": 183,
+      "units_sold": 1406,
+      "monthly_sales": 79411.97,
+      "monthly_profit": 4011.41,
+      "prev_month_sales": 59687.75,
+      "mom_growth_pct": 33.05
+    },
+    {
+      "year": 2017,
+      "month_num": 12,
+      "year_month": "2017-12",
+      "orders": 176,
+      "units_sold": 1414,
+      "monthly_sales": 96999.04,
+      "monthly_profit": 17885.31,
+      "prev_month_sales": 79411.97,
+      "mom_growth_pct": 22.15
+    },
+    {
+      "year": 2018,
+      "month_num": 1,
+      "year_month": "2018-01",
+      "orders": 69,
+      "units_sold": 597,
+      "monthly_sales": 43971.37,
+      "monthly_profit": 7140.44,
+      "prev_month_sales": 96999.04,
+      "mom_growth_pct": -54.67
+    },
+    {
+      "year": 2018,
+      "month_num": 2,
+      "year_month": "2018-02",
+      "orders": 53,
+      "units_sold": 363,
+      "monthly_sales": 20301.13,
+      "monthly_profit": 1613.87,
+      "prev_month_sales": 43971.37,
+      "mom_growth_pct": -53.83
+    },
+    {
+      "year": 2018,
+      "month_num": 3,
+      "year_month": "2018-03",
+      "orders": 118,
+      "units_sold": 885,
+      "monthly_sales": 58872.35,
+      "monthly_profit": 14751.89,
+      "prev_month_sales": 20301.13,
+      "mom_growth_pct": 190.0
+    },
+    {
+      "year": 2018,
+      "month_num": 4,
+      "year_month": "2018-04",
+      "orders": 116,
+      "units_sold": 733,
+      "monthly_sales": 36521.54,
+      "monthly_profit": 933.29,
+      "prev_month_sales": 58872.35,
+      "mom_growth_pct": -37.96
+    },
+    {
+      "year": 2018,
+      "month_num": 5,
+      "year_month": "2018-05",
+      "orders": 118,
+      "units_sold": 887,
+      "monthly_sales": 44261.11,
+      "monthly_profit": 6342.58,
+      "prev_month_sales": 36521.54,
+      "mom_growth_pct": 21.19
+    },
+    {
+      "year": 2018,
+      "month_num": 6,
+      "year_month": "2018-06",
+      "orders": 133,
+      "units_sold": 931,
+      "monthly_sales": 52981.73,
+      "monthly_profit": 8223.34,
+      "prev_month_sales": 44261.11,
+      "mom_growth_pct": 19.7
+    },
+    {
+      "year": 2018,
+      "month_num": 7,
+      "year_month": "2018-07",
+      "orders": 111,
+      "units_sold": 840,
+      "monthly_sales": 45264.42,
+      "monthly_profit": 6952.62,
+      "prev_month_sales": 52981.73,
+      "mom_growth_pct": -14.57
+    },
+    {
+      "year": 2018,
+      "month_num": 8,
+      "year_month": "2018-08",
+      "orders": 111,
+      "units_sold": 884,
+      "monthly_sales": 63120.89,
+      "monthly_profit": 9040.96,
+      "prev_month_sales": 45264.42,
+      "mom_growth_pct": 39.45
+    },
+    {
+      "year": 2018,
+      "month_num": 9,
+      "year_month": "2018-09",
+      "orders": 226,
+      "units_sold": 1660,
+      "monthly_sales": 87866.65,
+      "monthly_profit": 10991.56,
+      "prev_month_sales": 63120.89,
+      "mom_growth_pct": 39.2
+    },
+    {
+      "year": 2018,
+      "month_num": 10,
+      "year_month": "2018-10",
+      "orders": 147,
+      "units_sold": 1133,
+      "monthly_sales": 77776.92,
+      "monthly_profit": 9275.28,
+      "prev_month_sales": 87866.65,
+      "mom_growth_pct": -11.48
+    },
+    {
+      "year": 2018,
+      "month_num": 11,
+      "year_month": "2018-11",
+      "orders": 261,
+      "units_sold": 1840,
+      "monthly_sales": 118447.82,
+      "monthly_profit": 9690.1,
+      "prev_month_sales": 77776.92,
+      "mom_growth_pct": 52.29
+    },
+    {
+      "year": 2018,
+      "month_num": 12,
+      "year_month": "2018-12",
+      "orders": 224,
+      "units_sold": 1723,
+      "monthly_sales": 83829.32,
+      "monthly_profit": 8483.35,
+      "prev_month_sales": 118447.82,
+      "mom_growth_pct": -29.23
+    }
+  ],
+  "regional_breakdown": [
+    {
+      "region": "West",
+      "line_items": 3203,
+      "orders": 1611,
+      "units_sold": 12266,
+      "total_sales": 725457.82,
+      "total_profit": 108418.45,
+      "margin_pct": 14.94,
+      "revenue_share_pct": 31.58
+    },
+    {
+      "region": "East",
+      "line_items": 2847,
+      "orders": 1401,
+      "units_sold": 10616,
+      "total_sales": 678499.87,
+      "total_profit": 91534.84,
+      "margin_pct": 13.49,
+      "revenue_share_pct": 29.54
+    },
+    {
+      "region": "Central",
+      "line_items": 2323,
+      "orders": 1175,
+      "units_sold": 8780,
+      "total_sales": 501239.89,
+      "total_profit": 39706.36,
+      "margin_pct": 7.92,
+      "revenue_share_pct": 21.82
+    },
+    {
+      "region": "South",
+      "line_items": 1620,
+      "orders": 822,
+      "units_sold": 6209,
+      "total_sales": 391721.91,
+      "total_profit": 46749.43,
+      "margin_pct": 11.93,
+      "revenue_share_pct": 17.05
+    }
+  ],
+  "category_breakdown": [
+    {
+      "category": "Technology",
+      "line_items": 1847,
+      "orders": 1544,
+      "units_sold": 6939,
+      "total_sales": 836154.03,
+      "total_profit": 145454.95,
+      "margin_pct": 17.4,
+      "revenue_share_pct": 36.4
+    },
+    {
+      "category": "Furniture",
+      "line_items": 2120,
+      "orders": 1764,
+      "units_sold": 8026,
+      "total_sales": 741718.42,
+      "total_profit": 18463.33,
+      "margin_pct": 2.49,
+      "revenue_share_pct": 32.29
+    },
+    {
+      "category": "Office Supplies",
+      "line_items": 6026,
+      "orders": 3742,
+      "units_sold": 22906,
+      "total_sales": 719047.03,
+      "total_profit": 122490.8,
+      "margin_pct": 17.04,
+      "revenue_share_pct": 31.3
+    }
+  ],
+  "segment_breakdown": [
+    {
+      "segment": "Consumer",
+      "line_items": 5191,
+      "orders": 2586,
+      "total_sales": 1161401.34,
+      "total_profit": 134119.21,
+      "margin_pct": 11.55
+    },
+    {
+      "segment": "Corporate",
+      "line_items": 3020,
+      "orders": 1514,
+      "total_sales": 706146.37,
+      "total_profit": 91979.13,
+      "margin_pct": 13.03
+    },
+    {
+      "segment": "Home Office",
+      "line_items": 1782,
+      "orders": 909,
+      "total_sales": 429371.78,
+      "total_profit": 60310.74,
+      "margin_pct": 14.05
+    }
+  ]
+}
